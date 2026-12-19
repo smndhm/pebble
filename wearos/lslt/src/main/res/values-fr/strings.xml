@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="background">Arrière-plan</string>
-  <string name="foreground">Premier plan</string>
-  <string name="colors">Couleurs</string>
-  <string name="custom">Personnalisé</string>
+  <string name="palette">Couleurs</string>
+  <string name="invert">Inverser</string>
 </resources>

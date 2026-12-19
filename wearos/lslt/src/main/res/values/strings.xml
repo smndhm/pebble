@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="watch_face_name">LSLT</string>
-  <string name="background">Background</string>
-  <string name="foreground">Foreground</string>
-  <string name="colors">Colors</string>
-  <string name="custom">Custom</string>
+  <string name="palette">Colors</string>
+  <string name="invert">Invert</string>
 </resources>

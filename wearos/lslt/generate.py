@@ -8,8 +8,8 @@ Reads the regular and bold rectangles of each digit from
 watchfaces/lslt/src/c/digits.c, so both watch faces share one drawing, and writes:
 
   src/main/res/raw/watchface.xml             the watch face
-  src/main/res/values/colors_strings.xml     the names of the colors and presets
-  src/main/res/values-fr/presets_strings.xml the names of the presets in French
+  src/main/res/values/palettes_strings.xml    the names of the palettes
+  src/main/res/values-fr/palettes_strings.xml the names of the palettes in French
   src/main/res/drawable-nodpi/preview.png the picture shown in the watch face picker
   previews/*.png                         thin, mid and bold, as in the Pebble screenshots
 
@@ -31,8 +31,8 @@ ROOT = Path(__file__).resolve().parent
 DIGITS_C = ROOT.parent.parent / 'watchfaces' / 'lslt' / 'src' / 'c' / 'digits.c'
 RES = ROOT / 'src' / 'main' / 'res'
 WATCHFACE_XML = RES / 'raw' / 'watchface.xml'
-STRINGS_XML = RES / 'values' / 'colors_strings.xml'
-STRINGS_FR_XML = RES / 'values-fr' / 'presets_strings.xml'
+STRINGS_XML = RES / 'values' / 'palettes_strings.xml'
+STRINGS_FR_XML = RES / 'values-fr' / 'palettes_strings.xml'
 PREVIEW_PNG = RES / 'drawable-nodpi' / 'preview.png'
 PREVIEWS_DIR = ROOT / 'previews'
 
@@ -59,70 +59,48 @@ POSITIONS = [
     ('([MINUTE] % 10)', '([SECOND] / 59)', False),
 ]
 
-# The 64 Pebble colors, as Clay offers them for the background and foreground.
-PEBBLE_COLORS = [
-    ('Black', '000000'), ('Oxford blue', '000055'), ('Duke blue', '0000AA'),
-    ('Blue', '0000FF'), ('Dark green', '005500'), ('Midnight green', '005555'),
-    ('Cobalt blue', '0055AA'), ('Blue moon', '0055FF'),
-    ('Islamic green', '00AA00'), ('Jaeger green', '00AA55'),
-    ('Tiffany blue', '00AAAA'), ('Vivid cerulean', '00AAFF'),
-    ('Green', '00FF00'), ('Malachite', '00FF55'),
-    ('Medium spring green', '00FFAA'), ('Cyan', '00FFFF'),
-    ('Bulgarian rose', '550000'), ('Imperial purple', '550055'),
-    ('Indigo', '5500AA'), ('Electric ultramarine', '5500FF'),
-    ('Army green', '555500'), ('Dark gray', '555555'), ('Liberty', '5555AA'),
-    ('Very light blue', '5555FF'), ('Kelly green', '55AA00'),
-    ('May green', '55AA55'), ('Cadet blue', '55AAAA'),
-    ('Picton blue', '55AAFF'), ('Bright green', '55FF00'),
-    ('Screamin green', '55FF55'), ('Medium aquamarine', '55FFAA'),
-    ('Electric blue', '55FFFF'), ('Dark candy apple red', 'AA0000'),
-    ('Jazzberry jam', 'AA0055'), ('Purple', 'AA00AA'),
-    ('Vivid violet', 'AA00FF'), ('Windsor tan', 'AA5500'),
-    ('Rose vale', 'AA5555'), ('Purpureus', 'AA55AA'),
-    ('Lavender indigo', 'AA55FF'), ('Limerick', 'AAAA00'), ('Brass', 'AAAA55'),
-    ('Light gray', 'AAAAAA'), ('Baby blue eyes', 'AAAAFF'),
-    ('Spring bud', 'AAFF00'), ('Inchworm', 'AAFF55'), ('Mint green', 'AAFFAA'),
-    ('Celeste', 'AAFFFF'), ('Red', 'FF0000'), ('Folly', 'FF0055'),
-    ('Fashion magenta', 'FF00AA'), ('Magenta', 'FF00FF'), ('Orange', 'FF5500'),
-    ('Sunset orange', 'FF5555'), ('Brilliant rose', 'FF55AA'),
-    ('Shocking pink', 'FF55FF'), ('Chrome yellow', 'FFAA00'),
-    ('Rajah', 'FFAA55'), ('Melon', 'FFAAAA'),
-    ('Rich brilliant lavender', 'FFAAFF'), ('Yellow', 'FFFF00'),
-    ('Icterine', 'FFFF55'), ('Pastel yellow', 'FFFFAA'), ('White', 'FFFFFF'),
+# Palettes: names in English and French, the dark and the light color. Both
+# are picked with one setting, and another swaps them. Each must reach the
+# WCAG contrast of 4.5:1 for text, checked below.
+PALETTES = [
+    ('Fir and lime', 'Vert sapin et citron', '0B3D2E', 'E4F04E'),
+    ('Violet and yellow', 'Violet et jaune', '3D1A78', 'FFD23F'),
+    ('Plum and peach', 'Prune et pêche', '4A1942', 'FFC09F'),
+    ('Burgundy and pink', 'Bordeaux et rose', '6D071A', 'F8C8DC'),
+    ('Navy and sky blue', 'Marine et bleu ciel', '1D3557', 'A8DADC'),
+    ('Navy and orange', 'Marine et orange', '023047', 'FFB703'),
+    ('Forest and mint', 'Forêt et menthe', '1B4332', 'B7E4C7'),
+    ('Klein and yellow', 'Klein et jaune', '002FA7', 'FFD500'),
+    ('Brick and cream', 'Brique et crème', '9B2226', 'FAF3DD'),
+    ('Indigo and lavender', 'Indigo et lavande', '2B2D6E', 'C8B6FF'),
+    ('Blue and yellow', 'Bleu et jaune', '0F4C81', 'F5DF4D'),
+    ('Violet and orange', 'Violet et orange', '2E1760', 'FF8C42'),
+    ('Klein and pink', 'Klein et rose', '002FA7', 'FFB3C7'),
+    ('Emerald and cream', 'Émeraude et crème', '00674F', 'F7F1E3'),
+    ('Magenta and pink', 'Magenta et rose', 'BB2649', 'FFE4E8'),
+    ('Pebble', 'Pebble', '0000AA', 'FF55FF'),
 ]
-DEFAULT_BACKGROUND = 'Black'
-DEFAULT_FOREGROUND = 'White'
-
-# Presets: background, foreground and names in English and French. The colors
-# setting picks one of them, or custom: the background and foreground settings,
-# for any other pair.
-PRESETS = [
-    ('Black', 'White', 'White on black', 'Blanc sur noir'),
-    ('Duke blue', 'Shocking pink', 'Pink on blue', 'Rose sur bleu'),
-    ('Black', 'Chrome yellow', 'Yellow on black', 'Jaune sur noir'),
-    ('Pastel yellow', 'Black', 'Black on yellow', 'Noir sur jaune'),
-]
+DEFAULT_PALETTE = 'Pebble'
+MIN_CONTRAST = 4.5
 
 # In ambient mode, when the watch is not looked at, it only redraws once a
 # minute and should keep most of the screen off: the background goes black and
-# the four digits stay thin, in the foreground color.
+# the four digits stay thin, in the light color of the palette.
 
 # Previews: the times and colors of watchfaces/lslt/screenshots/config.json.
 PREVIEW_SHOTS = [('thin', (0, 0, 0)), ('mid', (12, 34, 56)), ('bold', (23, 58, 56))]
 PREVIEW_COLORS = ('0000AA', 'FF55FF')
 
 
-def option_id(name):
-    """Options are numbered, as in Google's samples: the index of the Pebble color."""
-    return str([n for n, _ in PEBBLE_COLORS].index(name))
-
-
-def hex_of(name):
-    return dict(PEBBLE_COLORS)[name]
-
-
-def color_id(name):
-    return re.sub(r'[^a-z]+', '_', name.lower()).strip('_')
+def contrast(color1, color2):
+    """WCAG contrast ratio of two RRGGBB colors."""
+    def luminance(color):
+        channels = [int(color[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+        r, g, b = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+                   for c in channels]
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    light, dark = sorted((luminance(color1), luminance(color2)), reverse=True)
+    return (light + 0.05) / (dark + 0.05)
 
 
 def read_glyphs(path):
@@ -261,14 +239,7 @@ def time_xml(glyphs, size, corners, ambient, color, name):
     return out
 
 
-def color_options(colors):
-    """ColorOption lines, each with its colors as #AARRGGBB."""
-    return [f'      <ColorOption id="{option_id}" displayName="@string/{label}" '
-            f'colors="{" ".join(f"#FF{c}" for c in hex_values)}" />'
-            for option_id, label, hex_values in colors]
-
-
-def drawing_xml(glyphs, size, corners, background, foreground, name):
+def drawing_xml(glyphs, size, corners, background, foreground, ambient, name):
     """Background and digits, in the colors these configuration values give."""
     out = [
         f'    <PartDraw name="{name}_background" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
@@ -279,11 +250,14 @@ def drawing_xml(glyphs, size, corners, background, foreground, name):
         '    </PartDraw>',
     ]
     out += time_xml(glyphs, size, corners, False, foreground, name)
-    out += time_xml(glyphs, size, corners, True, foreground, name)
+    out += time_xml(glyphs, size, corners, True, ambient, name)
     return out
 
 
 def watchface_xml(glyphs):
+    for english, _, dark, light in PALETTES:
+        assert contrast(dark, light) >= MIN_CONTRAST, f'{english}: contrast too low'
+    default = [english for english, _, _, _ in PALETTES].index(DEFAULT_PALETTE)
     size, corners = layout()
     out = [
         '<?xml version="1.0" encoding="utf-8"?>',
@@ -292,65 +266,42 @@ def watchface_xml(glyphs):
         '  <Metadata key="CLOCK_TYPE" value="DIGITAL" />',
         '  <Metadata key="PREVIEW_TIME" value="12:34:56" />',
         '  <UserConfigurations>',
-        # One setting picks the colors: a preset, or custom, which takes the
-        # background and foreground settings.
-        '    <ListConfiguration id="colors" displayName="@string/colors" defaultValue="preset0">',
+        f'    <ColorConfiguration id="palette" displayName="@string/palette" defaultValue="{default}">',
     ]
-    out += [f'      <ListOption id="preset{index}" displayName="@string/preset{index}" />'
-            for index in range(len(PRESETS))]
+    # Two colors per option: the dark one, then the light one. (With a single
+    # color, the watch face would not follow the editor either.)
+    out += [f'      <ColorOption id="{index}" displayName="@string/palette{index}" '
+            f'colors="#FF{dark} #FF{light}" />'
+            for index, (_, _, dark, light) in enumerate(PALETTES)]
     out += [
-        '      <ListOption id="custom" displayName="@string/custom" />',
-        '    </ListConfiguration>',
-    ]
-    for config, default in (('background', DEFAULT_BACKGROUND),
-                            ('foreground', DEFAULT_FOREGROUND)):
-        out.append(f'    <ColorConfiguration id="{config}" displayName="@string/{config}" '
-                   f'defaultValue="{option_id(default)}">')
-        # The color twice: the watch face does not follow the editor when an
-        # option holds a single color.
-        out += color_options(
-            (option_id(name), f'color_{color_id(name)}', (hex_value, hex_value))
-            for name, hex_value in PEBBLE_COLORS)
-        out.append('    </ColorConfiguration>')
-    out += [
+        '    </ColorConfiguration>',
+        '    <BooleanConfiguration id="invert" displayName="@string/invert" defaultValue="FALSE" />',
         '  </UserConfigurations>',
         '  <Scene backgroundColor="#FF000000">',
-        # One drawing per choice of colors.
-        '    <ListConfiguration id="colors">',
+        # One drawing per side: the light color on the dark one, or inverted.
+        # In ambient mode both keep the light color, on black.
+        '    <BooleanConfiguration id="invert">',
     ]
-    choices = [(f'preset{index}', f'#FF{hex_of(background)}', f'#FF{hex_of(foreground)}')
-               for index, (background, foreground, _, _) in enumerate(PRESETS)]
-    choices.append(('custom', '[CONFIGURATION.background.0]', '[CONFIGURATION.foreground.0]'))
-    for option, background, foreground in choices:
+    dark, light = '[CONFIGURATION.palette.0]', '[CONFIGURATION.palette.1]'
+    for option, background, foreground in (('FALSE', dark, light), ('TRUE', light, dark)):
+        name = 'inverted' if option == 'TRUE' else 'normal'
         out += [
-            f'      <ListOption id="{option}">',
-            f'        <Group name="{option}" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
+            f'      <BooleanOption id="{option}">',
+            f'        <Group name="{name}" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
         ]
         out += ['      ' + line for line in
-                drawing_xml(glyphs, size, corners, background, foreground, option)]
-        out += ['        </Group>', '      </ListOption>']
-    out += ['    </ListConfiguration>', '  </Scene>', '</WatchFace>', '']
+                drawing_xml(glyphs, size, corners, background, foreground, light, name)]
+        out += ['        </Group>', '      </BooleanOption>']
+    out += ['    </BooleanConfiguration>', '  </Scene>', '</WatchFace>', '']
     return '\n'.join(out)
 
 
-def strings_xml():
+def strings_xml(french=False):
     out = ['<?xml version="1.0" encoding="utf-8"?>',
            '<!-- Generated by wearos/lslt/generate.py: do not edit. -->',
            '<resources>']
-    out += [f'  <string name="color_{color_id(name)}">{name}</string>'
-            for name, _ in PEBBLE_COLORS]
-    out += [f'  <string name="preset{index}">{english}</string>'
-            for index, (_, _, english, _) in enumerate(PRESETS)]
-    out += ['</resources>', '']
-    return '\n'.join(out)
-
-
-def strings_fr_xml():
-    out = ['<?xml version="1.0" encoding="utf-8"?>',
-           '<!-- Generated by wearos/lslt/generate.py: do not edit. -->',
-           '<resources>']
-    out += [f'  <string name="preset{index}">{french}</string>'
-            for index, (_, _, _, french) in enumerate(PRESETS)]
+    out += [f'  <string name="palette{index}">{french_name if french else english}</string>'
+            for index, (english, french_name, _, _) in enumerate(PALETTES)]
     out += ['</resources>', '']
     return '\n'.join(out)
 
@@ -394,7 +345,7 @@ def main():
     files = {
         WATCHFACE_XML: watchface_xml(glyphs),
         STRINGS_XML: strings_xml(),
-        STRINGS_FR_XML: strings_fr_xml(),
+        STRINGS_FR_XML: strings_xml(french=True),
     }
 
     if args.check:
@@ -410,7 +361,7 @@ def main():
         path.write_text(text)
 
     PREVIEW_PNG.parent.mkdir(parents=True, exist_ok=True)
-    render(glyphs, (12, 34, 56), '000000', 'FFFFFF', pixels=300).save(PREVIEW_PNG)
+    render(glyphs, (12, 34, 56), *PREVIEW_COLORS, pixels=300).save(PREVIEW_PNG)
     PREVIEWS_DIR.mkdir(exist_ok=True)
     for slug, time in PREVIEW_SHOTS:
         render(glyphs, time, *PREVIEW_COLORS).save(PREVIEWS_DIR / f'{slug}.png')
