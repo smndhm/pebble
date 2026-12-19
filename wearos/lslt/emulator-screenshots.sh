@@ -81,6 +81,62 @@ if [ -n "$colors_apk" ]; then
   shot colors-2
 fi
 
+# The watch face editor, driven with taps as a hand would: a long press on
+# the watch face, then the buttons found by their text. Each step takes a
+# screenshot and prints what the screen shows, to see where to tap next.
+ui() {
+  adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1 || true
+  adb shell cat /sdcard/ui.xml 2>/dev/null || true
+}
+
+editor_step() {
+  sleep 3
+  shot "editor-$1"
+  echo "Screen of editor-$1:"
+  ui | python3 -c '
+import re, sys
+for node in re.findall(r"<node [^>]*>", sys.stdin.read()):
+    attrs = dict(re.findall(r"([\w-]+)=\"([^\"]*)\"", node))
+    label = attrs.get("text") or attrs.get("content-desc")
+    if label or attrs.get("clickable") == "true":
+        print("  %r %s clickable=%s %s" % (label, attrs.get("class", ""), attrs.get("clickable"), attrs.get("bounds")))
+' || true
+}
+
+# Tap the first element whose text or description matches a pattern.
+tap_text() {
+  local bounds
+  bounds=$(ui | python3 -c '
+import re, sys
+pattern = re.compile(sys.argv[1], re.I)
+for node in re.findall(r"<node [^>]*>", sys.stdin.read()):
+    attrs = dict(re.findall(r"([\w-]+)=\"([^\"]*)\"", node))
+    if pattern.search(attrs.get("text", "") + " " + attrs.get("content-desc", "")):
+        x0, y0, x1, y1 = map(int, re.findall(r"\d+", attrs["bounds"]))
+        print((x0 + x1) // 2, (y0 + y1) // 2)
+        break
+' "$1" || true)
+  if [ -n "$bounds" ]; then
+    echo "Tap on /$1/ at $bounds"
+    adb shell input tap $bounds
+  else
+    echo "Nothing matches /$1/"
+  fi
+}
+
+adb shell input swipe 227 227 227 227 1500
+editor_step 1-long-press
+tap_text 'customi[sz]e|edit|personnali'
+editor_step 2-customize
+tap_text 'background|arri'
+editor_step 3-background
+adb shell input swipe 227 350 227 150 300
+editor_step 4-scrolled
+adb shell input keyevent KEYCODE_BACK
+editor_step 5-back
+adb shell input keyevent KEYCODE_BACK
+editor_step 6-back
+
 # What the watch face runtime said, to see why if the watch face is not shown.
 echo "Watch face log:"
 adb logcat -d | grep -iE 'watchface|wff|declarative|runtime|lslt|ambient' | grep -viE 'healthservices' | tail -150 || true
