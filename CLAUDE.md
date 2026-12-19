@@ -11,6 +11,8 @@ watchfaces/      ← one directory per watchface
   fwc26/         ← World Cup 2026 (active)
   lslt/          ← minimalist variable-font animation
   claude-fails/  ← archived: earlier WC2026 PDC approach
+wearos/
+  lslt/          ← lslt as a Wear OS watch face (Watch Face Format, experiment)
 tools/
   font/          ← glyph generation (fwc26)
   screenshots/   ← emulator capture + grid compositor
@@ -106,3 +108,7 @@ Glyph results are cached in `CachedGlyph` structs and only recalculated when the
 ### claude-fails — PDC resource approach
 
 Digits are pre-converted SVG→PDC files embedded as raw resources. The wscript converts `resources/svg/*.svg` → `resources/digits/*.pdc` at build time using `tools/font/svg_to_pdc.py`. Separate PDC sets exist for std (aplite/basalt/diorite/flint), chalk (round), and emery platforms.
+
+### wearos/lslt — Wear OS port
+
+A Watch Face Format watch face (XML, no code) generated from lslt's glyphs: `wearos/lslt/generate.py` reads `watchfaces/lslt/src/c/digits.c` and writes `src/main/res/raw/watchface.xml`, the color and preset names and the previews. Do not edit the generated files: change `digits.c` or `generate.py`, then run it. The `Wear OS` workflow checks they are up to date, validates the XML, builds the APK and takes emulator screenshots. See `wearos/lslt/README.md`.

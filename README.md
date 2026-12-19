@@ -6,6 +6,8 @@ A monorepo of [Rebble](https://rebble.io) / Pebble SDK 3 watchfaces.
 watchfaces/
   fwc26/    ← World Cup 2026
   lslt/     ← minimalist variable-font animation
+wearos/
+  lslt/     ← lslt as a Wear OS watch face (experiment)
 tools/
   font/       ← glyph generation scripts
   screenshots/ ← emulator capture + grid compositor
@@ -35,4 +37,4 @@ Digits interpolate between a thin and bold weight as time progresses — hour di
 |------|-----|------|
 | ![](watchfaces/lslt/screenshots/basalt/thin.png) | ![](watchfaces/lslt/screenshots/basalt/mid.png) | ![](watchfaces/lslt/screenshots/basalt/bold.png) |
 
-[→ README](watchfaces/lslt/README.md)
+[→ README](watchfaces/lslt/README.md) · [→ Wear OS version](wearos/lslt/README.md)
