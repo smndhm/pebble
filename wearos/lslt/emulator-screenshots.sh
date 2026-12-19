@@ -146,10 +146,11 @@ adb shell input swipe 400 227 54 227 300
 editor_step 4-foreground
 crown 5 1
 editor_step 5-foreground-crown
-adb shell input keyevent KEYCODE_BACK
-editor_step 6-back
-adb shell input keyevent KEYCODE_BACK
-editor_step 7-back
+# Pressing the crown confirms the changes: going back cancels them.
+adb shell input keyevent KEYCODE_STEM_PRIMARY
+editor_step 6-crown-press
+sleep 10
+editor_step 7-watch-face
 
 # What the watch face runtime said, to see why if the watch face is not shown.
 echo "Watch face log:"
