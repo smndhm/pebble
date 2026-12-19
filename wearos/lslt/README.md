@@ -17,7 +17,7 @@ A WFF watch face is XML that the watch draws itself: there is no code. `generate
 - A `Condition` per position picks the glyph of the current digit. Hours follow the watch's 12/24-hour setting.
 - The layout is the one of `lslt.c` for a round screen, on the 450 × 450 canvas of WFF.
 - Background and foreground are chosen in the watch face editor among the 64 Pebble colors, black and white by default.
-- In ambient mode the watch only redraws once a minute, at second 0, so the minute digits stay thin. The background goes black and the digits are dimmed, so most of the screen stays off.
+- In ambient mode, when the watch is not looked at, it only redraws once a minute and should keep most of the screen off: the background goes black and the four digits stay thin, in the foreground color.
 
 ## Develop
 

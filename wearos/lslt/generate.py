@@ -91,9 +91,9 @@ PEBBLE_COLORS = [
 DEFAULT_BACKGROUND = 'Black'
 DEFAULT_FOREGROUND = 'White'
 
-# In ambient mode the background goes black and the digits are dimmed, so the
-# screen stays mostly off: bold digits fill almost half of it.
-AMBIENT_DIGIT_ALPHA = 128
+# In ambient mode, when the watch is not looked at, it only redraws once a
+# minute and should keep most of the screen off: the background goes black and
+# the four digits stay thin, in the foreground color.
 
 # Previews: the times and colors of watchfaces/lslt/screenshots/config.json.
 PREVIEW_SHOTS = [('thin', (0, 0, 0)), ('mid', (12, 34, 56)), ('bold', (23, 58, 56))]
@@ -202,12 +202,42 @@ def rectangle_xml(rectangle, weight, indent):
     lines = [f'{indent}<Rectangle {attributes}>',
              f'{indent}  <Fill color="[CONFIGURATION.foreground.0]" />']
     for name, line in zip(('x', 'y', 'width', 'height'), rectangle):
-        if abs(line.b) > 1e-9:
+        if weight is not None and abs(line.b) > 1e-9:
             sign = '-' if line.b < 0 else '+'
             value = f'{number(line.a)} {sign} {number(abs(line.b))} * {weight}'
             lines.append(f'{indent}  <Transform target="{name}" value={quoteattr(value)} />')
     lines.append(f'{indent}</Rectangle>')
     return lines
+
+
+def time_xml(glyphs, size, corners, ambient):
+    """The four digits: growing bolder, or thin for ambient mode only."""
+    if ambient:
+        out = [f'    <Group name="time_ambient" x="0" y="0" width="{CANVAS}" height="{CANVAS}" alpha="0">',
+               '      <Variant mode="AMBIENT" target="alpha" value="255" />']
+    else:
+        out = [f'    <Group name="time" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
+               '      <Variant mode="AMBIENT" target="alpha" value="0" />']
+    prefix = 'ambient_digit' if ambient else 'digit'
+    for index, ((value, weight, align_right), (left, top)) in enumerate(zip(POSITIONS, corners)):
+        out += [
+            f'      <Group name="{prefix}{index}" x="{left}" y="{top}" width="{size}" height="{size}">',
+            '        <Condition>',
+            '          <Expressions>',
+        ]
+        out += [f'            <Expression name="is{d}">{value} == {d}</Expression>' for d in glyphs]
+        out.append('          </Expressions>')
+        for digit, (regular, bold) in glyphs.items():
+            out += [
+                f'          <Compare expression="is{digit}">',
+                f'            <PartDraw name="{prefix}{index}_{digit}" x="0" y="0" width="{size}" height="{size}">',
+            ]
+            for rectangle in glyph_rectangles(regular, bold, size, align_right):
+                out += rectangle_xml(rectangle, None if ambient else weight, '              ')
+            out += ['            </PartDraw>', '          </Compare>']
+        out += ['        </Condition>', '      </Group>']
+    out.append('    </Group>')
+    return out
 
 
 def watchface_xml(glyphs):
@@ -237,27 +267,10 @@ def watchface_xml(glyphs):
         '        <Fill color="[CONFIGURATION.background.0]" />',
         '      </Rectangle>',
         '    </PartDraw>',
-        f'    <Group name="time" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
-        f'      <Variant mode="AMBIENT" target="alpha" value="{AMBIENT_DIGIT_ALPHA}" />',
     ]
-    for index, ((value, weight, align_right), (left, top)) in enumerate(zip(POSITIONS, corners)):
-        out += [
-            f'      <Group name="digit{index}" x="{left}" y="{top}" width="{size}" height="{size}">',
-            '        <Condition>',
-            '          <Expressions>',
-        ]
-        out += [f'            <Expression name="is{d}">{value} == {d}</Expression>' for d in glyphs]
-        out.append('          </Expressions>')
-        for digit, (regular, bold) in glyphs.items():
-            out += [
-                f'          <Compare expression="is{digit}">',
-                f'            <PartDraw name="digit{index}_{digit}" x="0" y="0" width="{size}" height="{size}">',
-            ]
-            for rectangle in glyph_rectangles(regular, bold, size, align_right):
-                out += rectangle_xml(rectangle, weight, '              ')
-            out += ['            </PartDraw>', '          </Compare>']
-        out += ['        </Condition>', '      </Group>']
-    out += ['    </Group>', '  </Scene>', '</WatchFace>', '']
+    out += time_xml(glyphs, size, corners, ambient=False)
+    out += time_xml(glyphs, size, corners, ambient=True)
+    out += ['  </Scene>', '</WatchFace>', '']
     return '\n'.join(out)
 
 
@@ -283,13 +296,9 @@ def render(glyphs, time, background, foreground, ambient=False, pixels=CANVAS):
         draw.rectangle((0, 0, side, side), fill=f'#{background}')
     hour, minute, second = time
     digits = [hour // 10, hour % 10, minute // 10, minute % 10]
-    weights = [minute / 59, minute / 59, second / 59, second / 59]
+    weights = [0] * 4 if ambient else [minute / 59, minute / 59, second / 59, second / 59]
     size, corners = layout()
     color = f'#{foreground}'
-    if ambient:
-        factor = AMBIENT_DIGIT_ALPHA / 255
-        color = '#' + ''.join(f'{round(int(foreground[i:i + 2], 16) * factor):02X}'
-                              for i in (0, 2, 4))
     for index, (digit, weight, (left, top)) in enumerate(zip(digits, weights, corners)):
         regular, bold = glyphs[digit]
         for x, y, width, height in glyph_rectangles(regular, bold, size, POSITIONS[index][2]):
