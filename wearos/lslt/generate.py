@@ -205,7 +205,7 @@ def rectangle_xml(rectangle, weight, indent):
         f'{name}="{number(line.a)}"'
         for name, line in zip(('x', 'y', 'width', 'height'), rectangle))
     lines = [f'{indent}<Rectangle {attributes}>',
-             f'{indent}  <Fill color="[CONFIGURATION.foreground.0]" />']
+             f'{indent}  <Fill color="#FFFFFFFF" />']
     for name, line in zip(('x', 'y', 'width', 'height'), rectangle):
         if weight is not None and abs(line.b) > 1e-9:
             sign = '-' if line.b < 0 else '+'
@@ -218,10 +218,12 @@ def rectangle_xml(rectangle, weight, indent):
 def time_xml(glyphs, size, corners, ambient):
     """The four digits: growing bolder, or thin for ambient mode only."""
     if ambient:
-        out = [f'    <Group name="time_ambient" x="0" y="0" width="{CANVAS}" height="{CANVAS}" alpha="0">',
+        out = [f'    <Group name="time_ambient" x="0" y="0" width="{CANVAS}" height="{CANVAS}" alpha="0" '
+               'tintColor="[CONFIGURATION.foreground.0]">',
                '      <Variant mode="AMBIENT" target="alpha" value="255" />']
     else:
-        out = [f'    <Group name="time" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
+        out = [f'    <Group name="time" x="0" y="0" width="{CANVAS}" height="{CANVAS}" '
+               'tintColor="[CONFIGURATION.foreground.0]">',
                '      <Variant mode="AMBIENT" target="alpha" value="0" />']
     prefix = 'ambient_digit' if ambient else 'digit'
     for index, ((value, weight, align_right), (left, top)) in enumerate(zip(POSITIONS, corners)):
@@ -266,10 +268,12 @@ def watchface_xml(glyphs):
     out += [
         '  </UserConfigurations>',
         '  <Scene backgroundColor="#FF000000">',
-        f'    <PartDraw name="background" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
+        # Drawn in white and tinted: tintColor follows the watch face editor.
+        f'    <PartDraw name="background" x="0" y="0" width="{CANVAS}" height="{CANVAS}" '
+        'tintColor="[CONFIGURATION.background.0]">',
         '      <Variant mode="AMBIENT" target="alpha" value="0" />',
         f'      <Rectangle x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
-        '        <Fill color="[CONFIGURATION.background.0]" />',
+        '        <Fill color="#FFFFFFFF" />',
         '      </Rectangle>',
         '    </PartDraw>',
     ]

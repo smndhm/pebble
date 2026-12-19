@@ -138,13 +138,13 @@
     </ColorConfiguration>
   </UserConfigurations>
   <Scene backgroundColor="#FF000000">
-    <PartDraw name="background" x="0" y="0" width="450" height="450">
+    <PartDraw name="background" x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.background.0]">
       <Variant mode="AMBIENT" target="alpha" value="0" />
       <Rectangle x="0" y="0" width="450" height="450">
-        <Fill color="[CONFIGURATION.background.0]" />
+        <Fill color="#FFFFFFFF" />
       </Rectangle>
     </PartDraw>
-    <Group name="time" x="0" y="0" width="450" height="450">
+    <Group name="time" x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.foreground.0]">
       <Variant mode="AMBIENT" target="alpha" value="0" />
       <Group name="digit0" x="70" y="70" width="148" height="148">
         <Condition>
@@ -163,21 +163,21 @@
           <Compare expression="is0">
             <PartDraw name="digit0_0" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
                 <Transform target="height" value="13.156 + 26.311 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="y" value="133.2 - 26.311 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
@@ -188,12 +188,12 @@
           <Compare expression="is1">
             <PartDraw name="digit0_1" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="134.844 - 118.4 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 118.4 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="121.689" y="1.644" width="26.311" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="121.689 - 118.4 * ([MINUTE] / 59)" />
                 <Transform target="width" value="26.311 + 118.4 * ([MINUTE] / 59)" />
                 <Transform target="height" value="13.156 + 26.311 * ([MINUTE] / 59)" />
@@ -203,32 +203,32 @@
           <Compare expression="is2">
             <PartDraw name="digit0_2" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="134.844 - 26.311 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
@@ -237,32 +237,32 @@
           <Compare expression="is3">
             <PartDraw name="digit0_3" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="134.844 - 26.311 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="80.578" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="65.778">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
@@ -271,17 +271,17 @@
           <Compare expression="is4">
             <PartDraw name="digit0_4" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="134.844 - 26.311 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
@@ -290,32 +290,32 @@
           <Compare expression="is5">
             <PartDraw name="digit0_5" x="0" y="0" width="148" height="148">
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="27.956" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="134.844" y="27.956" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="134.844 - 26.311 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="54.267" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
@@ -324,27 +324,27 @@
           <Compare expression="is6">
             <PartDraw name="digit0_6" x="0" y="0" width="148" height="148">
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="27.956" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="134.844" y="27.956" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="134.844 - 26.311 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
@@ -353,22 +353,22 @@
           <Compare expression="is7">
             <PartDraw name="digit0_7" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="134.844 - 26.311 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
@@ -377,27 +377,27 @@
           <Compare expression="is8">
             <PartDraw name="digit0_8" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="134.844 - 26.311 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="80.578" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
@@ -406,27 +406,27 @@
           <Compare expression="is9">
             <PartDraw name="digit0_9" x="0" y="0" width="148" height="148">
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="134.844 - 26.311 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([MINUTE] / 59)" />
               </Rectangle>
@@ -451,20 +451,20 @@
           <Compare expression="is0">
             <PartDraw name="digit1_0" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="26.311 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
                 <Transform target="height" value="13.156 + 26.311 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="y" value="133.2 - 26.311 * ([MINUTE] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
                 <Transform target="height" value="13.156 + 26.311 * ([MINUTE] / 59)" />
@@ -474,11 +474,11 @@
           <Compare expression="is1">
             <PartDraw name="digit1_1" x="0" y="0" width="148" height="148">
               <Rectangle x="13.156" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 118.4 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="26.311" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="26.311 + 118.4 * ([MINUTE] / 59)" />
                 <Transform target="height" value="13.156 + 26.311 * ([MINUTE] / 59)" />
               </Rectangle>
@@ -487,28 +487,28 @@
           <Compare expression="is2">
             <PartDraw name="digit1_2" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="26.311 + 78.933 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
             </PartDraw>
@@ -516,28 +516,28 @@
           <Compare expression="is3">
             <PartDraw name="digit1_3" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="26.311 + 78.933 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="80.578" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="65.778">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
             </PartDraw>
@@ -545,16 +545,16 @@
           <Compare expression="is4">
             <PartDraw name="digit1_4" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="26.311 + 78.933 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
             </PartDraw>
@@ -562,28 +562,28 @@
           <Compare expression="is5">
             <PartDraw name="digit1_5" x="0" y="0" width="148" height="148">
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="27.956" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="26.311" y="27.956" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="26.311 + 78.933 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="54.267" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
             </PartDraw>
@@ -591,24 +591,24 @@
           <Compare expression="is6">
             <PartDraw name="digit1_6" x="0" y="0" width="148" height="148">
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="27.956" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="26.311" y="27.956" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="26.311 + 78.933 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
             </PartDraw>
@@ -616,20 +616,20 @@
           <Compare expression="is7">
             <PartDraw name="digit1_7" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="26.311 + 78.933 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
             </PartDraw>
@@ -637,24 +637,24 @@
           <Compare expression="is8">
             <PartDraw name="digit1_8" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="26.311 + 78.933 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="80.578" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
             </PartDraw>
@@ -662,23 +662,23 @@
           <Compare expression="is9">
             <PartDraw name="digit1_9" x="0" y="0" width="148" height="148">
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([MINUTE] / 59)" />
               </Rectangle>
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="26.311 + 78.933 * ([MINUTE] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([MINUTE] / 59)" />
               </Rectangle>
@@ -703,21 +703,21 @@
           <Compare expression="is0">
             <PartDraw name="digit2_0" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
                 <Transform target="height" value="13.156 + 26.311 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="y" value="133.2 - 26.311 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
@@ -728,12 +728,12 @@
           <Compare expression="is1">
             <PartDraw name="digit2_1" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="134.844 - 118.4 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 118.4 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="121.689" y="1.644" width="26.311" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="121.689 - 118.4 * ([SECOND] / 59)" />
                 <Transform target="width" value="26.311 + 118.4 * ([SECOND] / 59)" />
                 <Transform target="height" value="13.156 + 26.311 * ([SECOND] / 59)" />
@@ -743,32 +743,32 @@
           <Compare expression="is2">
             <PartDraw name="digit2_2" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="134.844 - 26.311 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
@@ -777,32 +777,32 @@
           <Compare expression="is3">
             <PartDraw name="digit2_3" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="134.844 - 26.311 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="80.578" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="65.778">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
@@ -811,17 +811,17 @@
           <Compare expression="is4">
             <PartDraw name="digit2_4" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="134.844 - 26.311 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
@@ -830,32 +830,32 @@
           <Compare expression="is5">
             <PartDraw name="digit2_5" x="0" y="0" width="148" height="148">
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="27.956" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="134.844" y="27.956" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="134.844 - 26.311 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="54.267" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
@@ -864,27 +864,27 @@
           <Compare expression="is6">
             <PartDraw name="digit2_6" x="0" y="0" width="148" height="148">
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="27.956" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="134.844" y="27.956" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="134.844 - 26.311 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
@@ -893,22 +893,22 @@
           <Compare expression="is7">
             <PartDraw name="digit2_7" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="134.844 - 26.311 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
@@ -917,27 +917,27 @@
           <Compare expression="is8">
             <PartDraw name="digit2_8" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="134.844 - 26.311 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="80.578" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
@@ -946,27 +946,27 @@
           <Compare expression="is9">
             <PartDraw name="digit2_9" x="0" y="0" width="148" height="148">
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="108.533 - 105.244 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="134.844 - 26.311 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([SECOND] / 59)" />
               </Rectangle>
@@ -991,20 +991,20 @@
           <Compare expression="is0">
             <PartDraw name="digit3_0" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="26.311 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
                 <Transform target="height" value="13.156 + 26.311 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="y" value="133.2 - 26.311 * ([SECOND] / 59)" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
                 <Transform target="height" value="13.156 + 26.311 * ([SECOND] / 59)" />
@@ -1014,11 +1014,11 @@
           <Compare expression="is1">
             <PartDraw name="digit3_1" x="0" y="0" width="148" height="148">
               <Rectangle x="13.156" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 118.4 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="26.311" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="26.311 + 118.4 * ([SECOND] / 59)" />
                 <Transform target="height" value="13.156 + 26.311 * ([SECOND] / 59)" />
               </Rectangle>
@@ -1027,28 +1027,28 @@
           <Compare expression="is2">
             <PartDraw name="digit3_2" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="26.311 + 78.933 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
             </PartDraw>
@@ -1056,28 +1056,28 @@
           <Compare expression="is3">
             <PartDraw name="digit3_3" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="26.311 + 78.933 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="80.578" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="65.778">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
             </PartDraw>
@@ -1085,16 +1085,16 @@
           <Compare expression="is4">
             <PartDraw name="digit3_4" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="26.311 + 78.933 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
             </PartDraw>
@@ -1102,28 +1102,28 @@
           <Compare expression="is5">
             <PartDraw name="digit3_5" x="0" y="0" width="148" height="148">
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="27.956" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="26.311" y="27.956" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="26.311 + 78.933 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="54.267" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
             </PartDraw>
@@ -1131,24 +1131,24 @@
           <Compare expression="is6">
             <PartDraw name="digit3_6" x="0" y="0" width="148" height="148">
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="27.956" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="26.311" y="27.956" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="26.311 + 78.933 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
             </PartDraw>
@@ -1156,20 +1156,20 @@
           <Compare expression="is7">
             <PartDraw name="digit3_7" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="26.311 + 78.933 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
             </PartDraw>
@@ -1177,24 +1177,24 @@
           <Compare expression="is8">
             <PartDraw name="digit3_8" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="26.311 + 78.933 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="80.578" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
             </PartDraw>
@@ -1202,23 +1202,23 @@
           <Compare expression="is9">
             <PartDraw name="digit3_9" x="0" y="0" width="148" height="148">
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="13.156 + 78.933 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="width" value="39.467 + 105.244 * ([SECOND] / 59)" />
               </Rectangle>
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
                 <Transform target="x" value="26.311 + 78.933 * ([SECOND] / 59)" />
                 <Transform target="width" value="13.156 + 26.311 * ([SECOND] / 59)" />
               </Rectangle>
@@ -1227,7 +1227,7 @@
         </Condition>
       </Group>
     </Group>
-    <Group name="time_ambient" x="0" y="0" width="450" height="450" alpha="0">
+    <Group name="time_ambient" x="0" y="0" width="450" height="450" alpha="0" tintColor="[CONFIGURATION.foreground.0]">
       <Variant mode="AMBIENT" target="alpha" value="255" />
       <Group name="ambient_digit0" x="70" y="70" width="148" height="148">
         <Condition>
@@ -1246,178 +1246,178 @@
           <Compare expression="is0">
             <PartDraw name="ambient_digit0_0" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is1">
             <PartDraw name="ambient_digit0_1" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="121.689" y="1.644" width="26.311" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is2">
             <PartDraw name="ambient_digit0_2" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is3">
             <PartDraw name="ambient_digit0_3" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="80.578" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="65.778">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is4">
             <PartDraw name="ambient_digit0_4" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is5">
             <PartDraw name="ambient_digit0_5" x="0" y="0" width="148" height="148">
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="27.956" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="134.844" y="27.956" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="54.267" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is6">
             <PartDraw name="ambient_digit0_6" x="0" y="0" width="148" height="148">
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="27.956" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="134.844" y="27.956" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is7">
             <PartDraw name="ambient_digit0_7" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is8">
             <PartDraw name="ambient_digit0_8" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="80.578" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is9">
             <PartDraw name="ambient_digit0_9" x="0" y="0" width="148" height="148">
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
@@ -1440,178 +1440,178 @@
           <Compare expression="is0">
             <PartDraw name="ambient_digit1_0" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is1">
             <PartDraw name="ambient_digit1_1" x="0" y="0" width="148" height="148">
               <Rectangle x="13.156" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="26.311" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is2">
             <PartDraw name="ambient_digit1_2" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is3">
             <PartDraw name="ambient_digit1_3" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="80.578" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="65.778">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is4">
             <PartDraw name="ambient_digit1_4" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is5">
             <PartDraw name="ambient_digit1_5" x="0" y="0" width="148" height="148">
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="27.956" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="26.311" y="27.956" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="54.267" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is6">
             <PartDraw name="ambient_digit1_6" x="0" y="0" width="148" height="148">
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="27.956" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="26.311" y="27.956" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is7">
             <PartDraw name="ambient_digit1_7" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is8">
             <PartDraw name="ambient_digit1_8" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="80.578" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is9">
             <PartDraw name="ambient_digit1_9" x="0" y="0" width="148" height="148">
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
@@ -1634,178 +1634,178 @@
           <Compare expression="is0">
             <PartDraw name="ambient_digit2_0" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is1">
             <PartDraw name="ambient_digit2_1" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="121.689" y="1.644" width="26.311" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is2">
             <PartDraw name="ambient_digit2_2" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is3">
             <PartDraw name="ambient_digit2_3" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="80.578" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="65.778">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is4">
             <PartDraw name="ambient_digit2_4" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is5">
             <PartDraw name="ambient_digit2_5" x="0" y="0" width="148" height="148">
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="27.956" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="134.844" y="27.956" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="54.267" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is6">
             <PartDraw name="ambient_digit2_6" x="0" y="0" width="148" height="148">
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="27.956" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="134.844" y="27.956" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is7">
             <PartDraw name="ambient_digit2_7" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is8">
             <PartDraw name="ambient_digit2_8" x="0" y="0" width="148" height="148">
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="80.578" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is9">
             <PartDraw name="ambient_digit2_9" x="0" y="0" width="148" height="148">
               <Rectangle x="108.533" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="108.533" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="134.844" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
@@ -1828,178 +1828,178 @@
           <Compare expression="is0">
             <PartDraw name="ambient_digit3_0" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is1">
             <PartDraw name="ambient_digit3_1" x="0" y="0" width="148" height="148">
               <Rectangle x="13.156" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="26.311" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is2">
             <PartDraw name="ambient_digit3_2" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is3">
             <PartDraw name="ambient_digit3_3" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="80.578" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="65.778">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is4">
             <PartDraw name="ambient_digit3_4" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is5">
             <PartDraw name="ambient_digit3_5" x="0" y="0" width="148" height="148">
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="39.467">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="27.956" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="26.311" y="27.956" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="54.267" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is6">
             <PartDraw name="ambient_digit3_6" x="0" y="0" width="148" height="148">
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="27.956" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="26.311" y="27.956" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is7">
             <PartDraw name="ambient_digit3_7" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="92.089">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is8">
             <PartDraw name="ambient_digit3_8" x="0" y="0" width="148" height="148">
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="80.578" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
           <Compare expression="is9">
             <PartDraw name="ambient_digit3_9" x="0" y="0" width="148" height="148">
               <Rectangle x="0" y="133.2" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="106.889" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="13.156" height="118.4">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="0" y="1.644" width="39.467" height="13.156">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
               <Rectangle x="26.311" y="1.644" width="13.156" height="144.711">
-                <Fill color="[CONFIGURATION.foreground.0]" />
+                <Fill color="#FFFFFFFF" />
               </Rectangle>
             </PartDraw>
           </Compare>
