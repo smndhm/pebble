@@ -6,9 +6,11 @@ An experiment: the [LSLT](../../watchfaces/lslt/) Pebble watchface as a Wear OS 
 |---|---|---|---|
 | ![](previews/thin.png) | ![](previews/mid.png) | ![](previews/bold.png) | ![](previews/ambient.png) |
 
-These previews are drawn by `generate.py`. On a Wear OS emulator, at 12:47:48 in white on black:
+These previews are drawn by `generate.py`. On a Wear OS emulator:
 
-![](previews/emulator.png)
+| 12:47:48 | Ambient, 08:46 | Duke blue and shocking pink, 08:56 |
+|---|---|---|
+| ![](previews/emulator.png) | ![](previews/emulator-ambient.png) | ![](previews/emulator-colors.png) |
 
 ## How it works
 
