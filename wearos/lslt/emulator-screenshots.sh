@@ -39,3 +39,7 @@ for shot in 1 2 3 4; do
   adb exec-out screencap -p > "$out/$shot-$time.png"
   sleep 15
 done
+
+# What the watch face runtime said, to see why if the watch face is not shown.
+echo "Watch face log:"
+adb logcat -d | grep -iE 'watchface|wff|declarative|runtime|lslt' | grep -viE 'healthservices' | tail -150 || true
