@@ -141,6 +141,11 @@ tap_text '^edit watch face'
 editor_step 2-background
 crown 3 1
 editor_step 3-background-crown
+# The chip under the watch face names the color: it may open a list.
+tap_text '^black$'
+editor_step 3b-chip
+tap_text '^malachite$'
+editor_step 3c-malachite
 # The next setting, foreground, is a swipe away.
 adb shell input swipe 400 227 54 227 300
 editor_step 4-foreground
@@ -154,4 +159,4 @@ editor_step 7-watch-face
 
 # What the watch face runtime said, to see why if the watch face is not shown.
 echo "Watch face log:"
-adb logcat -d | grep -iE 'watchface|wff|declarative|runtime|lslt|ambient' | grep -viE 'healthservices' | tail -150 || true
+adb logcat -d | grep -iE 'watchface|wff|declarative|runtime|lslt|ambient|userstyle|style|editor' | grep -viE 'healthservices' | tail -150 || true
