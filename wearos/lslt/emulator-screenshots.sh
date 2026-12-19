@@ -111,7 +111,7 @@ import re, sys
 pattern = re.compile(sys.argv[1], re.I)
 for node in re.findall(r"<node [^>]*>", sys.stdin.read()):
     attrs = dict(re.findall(r"([\w-]+)=\"([^\"]*)\"", node))
-    if pattern.search(attrs.get("text", "") + " " + attrs.get("content-desc", "")):
+    if pattern.search(" ".join(filter(None, (attrs.get("text"), attrs.get("content-desc"))))):
         x0, y0, x1, y1 = map(int, re.findall(r"\d+", attrs["bounds"]))
         print((x0 + x1) // 2, (y0 + y1) // 2)
         break
@@ -128,31 +128,28 @@ for node in re.findall(r"<node [^>]*>", sys.stdin.read()):
 echo "Input commands:"
 adb shell input 2>&1 | grep -iE 'rotary|scroll' || true
 
+crown() {
+  for _ in $(seq "$1"); do
+    adb shell input rotaryencoder scroll --axis "SCROLL,$2"
+    sleep 1
+  done
+}
+
 adb shell input swipe 227 227 227 227 1500
 editor_step 1-long-press
 tap_text '^edit watch face'
 editor_step 2-background
-# The chip under the watch face names the current color: try tapping it.
-tap_text 'duke blue|black'
-editor_step 3-chip
-tap_text 'malachite'
-editor_step 4-malachite
-adb shell input keyevent KEYCODE_BACK
-editor_step 5-after-back
-# Turn the crown, in case the chip has no list.
-adb shell input rotaryencoder scroll --axis SCROLL,-2 || adb shell input rotaryencoder scroll 0 0 -2 || true
-editor_step 6-crown
+crown 3 1
+editor_step 3-background-crown
 # The next setting, foreground, is a swipe away.
 adb shell input swipe 400 227 54 227 300
-editor_step 7-foreground
-tap_text 'shocking pink|white'
-editor_step 8-chip
-tap_text 'pastel yellow'
-editor_step 9-pastel-yellow
+editor_step 4-foreground
+crown 5 1
+editor_step 5-foreground-crown
 adb shell input keyevent KEYCODE_BACK
-editor_step 10-back
+editor_step 6-back
 adb shell input keyevent KEYCODE_BACK
-editor_step 11-back
+editor_step 7-back
 
 # What the watch face runtime said, to see why if the watch face is not shown.
 echo "Watch face log:"
