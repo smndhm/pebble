@@ -34,9 +34,16 @@ for attempt in 1 2 3; do
   watch_face_services
 done
 
+# Wake the screen with a tap, as a hand would.
+adb shell input tap 227 227
+sleep 5
+
+out_abs=$(cd "$out" && pwd)
 for shot in 1 2 3 4; do
   time=$(adb shell date +%H-%M-%S | tr -d '\r')
   adb exec-out screencap -p > "$out/$shot-$time.png"
+  # The emulator's own capture of what the display shows.
+  adb emu screenrecord screenshot "$out_abs/$shot-$time-display.png" || true
   sleep 15
 done
 
