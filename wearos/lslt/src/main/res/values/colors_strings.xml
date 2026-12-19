@@ -65,4 +65,8 @@
   <string name="color_icterine">Icterine</string>
   <string name="color_pastel_yellow">Pastel yellow</string>
   <string name="color_white">White</string>
+  <string name="preset0">White on black</string>
+  <string name="preset1">Pink on blue</string>
+  <string name="preset2">Yellow on black</string>
+  <string name="preset3">Black on yellow</string>
 </resources>
