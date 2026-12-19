@@ -20,7 +20,7 @@ A WFF watch face is XML that the watch draws itself: there is no code. `generate
 - The weight is the same as on Pebble: the minutes over the hour for the hour digits, the seconds over the minute for the minute digits.
 - A `Condition` per position picks the glyph of the current digit. Hours follow the watch's 12/24-hour setting.
 - The layout is the one of `lslt.c` for a round screen, on the 450 × 450 canvas of WFF.
-- Colors are chosen in the watch face editor: one of 16 palettes, a dark and a light color from known palettes (Pantone colors of the year, Klein blue, Coolors), and an invert switch that swaps them. Each palette reaches the WCAG contrast of 4.5:1 for text, which `generate.py` checks; 9 of them reach 7:1. The watch face holds two drawings, normal and inverted. Each color option holds two colors: with a single one, the watch face does not follow the editor.
+- Colors are chosen in the watch face editor: one of 17 palettes, black and white by default, then a dark and a light color from known palettes (Pantone colors of the year, Klein blue, Coolors), and an invert switch that swaps them. Each palette reaches the WCAG contrast of 4.5:1 for text, which `generate.py` checks; 10 of them reach 7:1. The watch face holds two drawings, normal and inverted. Each color option holds two colors: with a single one, the watch face does not follow the editor.
 - In ambient mode, when the watch is not looked at, it only redraws once a minute and should keep most of the screen off: the background goes black and the four digits stay thin, in the light color of the palette, inverted or not.
 
 ## Develop

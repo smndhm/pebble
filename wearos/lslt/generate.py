@@ -63,6 +63,7 @@ POSITIONS = [
 # are picked with one setting, and another swaps them. Each must reach the
 # WCAG contrast of 4.5:1 for text, checked below.
 PALETTES = [
+    ('Black and white', 'Noir et blanc', '000000', 'FFFFFF'),
     ('Fir and lime', 'Vert sapin et citron', '0B3D2E', 'E4F04E'),
     ('Violet and yellow', 'Violet et jaune', '3D1A78', 'FFD23F'),
     ('Plum and peach', 'Prune et pêche', '4A1942', 'FFC09F'),
@@ -80,7 +81,7 @@ PALETTES = [
     ('Magenta and pink', 'Magenta et rose', 'BB2649', 'FFE4E8'),
     ('Pebble', 'Pebble', '0000AA', 'FF55FF'),
 ]
-DEFAULT_PALETTE = 'Pebble'
+DEFAULT_PALETTE = 'Black and white'
 MIN_CONTRAST = 4.5
 
 # In ambient mode, when the watch is not looked at, it only redraws once a
@@ -361,7 +362,7 @@ def main():
         path.write_text(text)
 
     PREVIEW_PNG.parent.mkdir(parents=True, exist_ok=True)
-    render(glyphs, (12, 34, 56), *PREVIEW_COLORS, pixels=300).save(PREVIEW_PNG)
+    render(glyphs, (12, 34, 56), '000000', 'FFFFFF', pixels=300).save(PREVIEW_PNG)
     PREVIEWS_DIR.mkdir(exist_ok=True)
     for slug, time in PREVIEW_SHOTS:
         render(glyphs, time, *PREVIEW_COLORS).save(PREVIEWS_DIR / f'{slug}.png')

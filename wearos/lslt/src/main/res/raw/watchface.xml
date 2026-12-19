@@ -4,23 +4,24 @@
   <Metadata key="CLOCK_TYPE" value="DIGITAL" />
   <Metadata key="PREVIEW_TIME" value="12:34:56" />
   <UserConfigurations>
-    <ColorConfiguration id="palette" displayName="@string/palette" defaultValue="15">
-      <ColorOption id="0" displayName="@string/palette0" colors="#FF0B3D2E #FFE4F04E" />
-      <ColorOption id="1" displayName="@string/palette1" colors="#FF3D1A78 #FFFFD23F" />
-      <ColorOption id="2" displayName="@string/palette2" colors="#FF4A1942 #FFFFC09F" />
-      <ColorOption id="3" displayName="@string/palette3" colors="#FF6D071A #FFF8C8DC" />
-      <ColorOption id="4" displayName="@string/palette4" colors="#FF1D3557 #FFA8DADC" />
-      <ColorOption id="5" displayName="@string/palette5" colors="#FF023047 #FFFFB703" />
-      <ColorOption id="6" displayName="@string/palette6" colors="#FF1B4332 #FFB7E4C7" />
-      <ColorOption id="7" displayName="@string/palette7" colors="#FF002FA7 #FFFFD500" />
-      <ColorOption id="8" displayName="@string/palette8" colors="#FF9B2226 #FFFAF3DD" />
-      <ColorOption id="9" displayName="@string/palette9" colors="#FF2B2D6E #FFC8B6FF" />
-      <ColorOption id="10" displayName="@string/palette10" colors="#FF0F4C81 #FFF5DF4D" />
-      <ColorOption id="11" displayName="@string/palette11" colors="#FF2E1760 #FFFF8C42" />
-      <ColorOption id="12" displayName="@string/palette12" colors="#FF002FA7 #FFFFB3C7" />
-      <ColorOption id="13" displayName="@string/palette13" colors="#FF00674F #FFF7F1E3" />
-      <ColorOption id="14" displayName="@string/palette14" colors="#FFBB2649 #FFFFE4E8" />
-      <ColorOption id="15" displayName="@string/palette15" colors="#FF0000AA #FFFF55FF" />
+    <ColorConfiguration id="palette" displayName="@string/palette" defaultValue="0">
+      <ColorOption id="0" displayName="@string/palette0" colors="#FF000000 #FFFFFFFF" />
+      <ColorOption id="1" displayName="@string/palette1" colors="#FF0B3D2E #FFE4F04E" />
+      <ColorOption id="2" displayName="@string/palette2" colors="#FF3D1A78 #FFFFD23F" />
+      <ColorOption id="3" displayName="@string/palette3" colors="#FF4A1942 #FFFFC09F" />
+      <ColorOption id="4" displayName="@string/palette4" colors="#FF6D071A #FFF8C8DC" />
+      <ColorOption id="5" displayName="@string/palette5" colors="#FF1D3557 #FFA8DADC" />
+      <ColorOption id="6" displayName="@string/palette6" colors="#FF023047 #FFFFB703" />
+      <ColorOption id="7" displayName="@string/palette7" colors="#FF1B4332 #FFB7E4C7" />
+      <ColorOption id="8" displayName="@string/palette8" colors="#FF002FA7 #FFFFD500" />
+      <ColorOption id="9" displayName="@string/palette9" colors="#FF9B2226 #FFFAF3DD" />
+      <ColorOption id="10" displayName="@string/palette10" colors="#FF2B2D6E #FFC8B6FF" />
+      <ColorOption id="11" displayName="@string/palette11" colors="#FF0F4C81 #FFF5DF4D" />
+      <ColorOption id="12" displayName="@string/palette12" colors="#FF2E1760 #FFFF8C42" />
+      <ColorOption id="13" displayName="@string/palette13" colors="#FF002FA7 #FFFFB3C7" />
+      <ColorOption id="14" displayName="@string/palette14" colors="#FF00674F #FFF7F1E3" />
+      <ColorOption id="15" displayName="@string/palette15" colors="#FFBB2649 #FFFFE4E8" />
+      <ColorOption id="16" displayName="@string/palette16" colors="#FF0000AA #FFFF55FF" />
     </ColorConfiguration>
     <BooleanConfiguration id="invert" displayName="@string/invert" defaultValue="FALSE" />
   </UserConfigurations>
