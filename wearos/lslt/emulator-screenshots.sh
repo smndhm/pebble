@@ -147,7 +147,7 @@ editor_step 4-foreground
 crown 5 1
 editor_step 5-foreground-crown
 # Pressing the crown confirms the changes: going back cancels them.
-adb shell input keyevent KEYCODE_STEM_PRIMARY
+adb shell input keyevent KEYCODE_HOME
 editor_step 6-crown-press
 sleep 10
 editor_step 7-watch-face
