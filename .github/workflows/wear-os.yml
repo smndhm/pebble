@@ -53,9 +53,9 @@ jobs:
       - name: Build an APK with the pink on blue preset of the Pebble screenshots by default
         run: |
           cp build/outputs/apk/debug/lslt-debug.apk build/lslt-default.apk
-          sed -i '/ColorConfiguration id="preset"/s/defaultValue="0"/defaultValue="1"/' \
+          sed -i '/ListConfiguration id="colors"/s/defaultValue="preset0"/defaultValue="preset1"/' \
             src/main/res/raw/watchface.xml
-          grep -q 'ColorConfiguration id="preset" .*defaultValue="1"' src/main/res/raw/watchface.xml
+          grep -q 'ListConfiguration id="colors" .*defaultValue="preset1"' src/main/res/raw/watchface.xml
           ./gradlew assembleDebug
           cp build/outputs/apk/debug/lslt-debug.apk build/lslt-colors.apk
           git checkout -- src/main/res/raw/watchface.xml

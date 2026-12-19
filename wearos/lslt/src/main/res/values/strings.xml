@@ -3,8 +3,6 @@
   <string name="watch_face_name">LSLT</string>
   <string name="background">Background</string>
   <string name="foreground">Foreground</string>
-  <string name="style">Style</string>
-  <string name="style_preset">Preset</string>
-  <string name="style_custom">Custom</string>
-  <string name="preset">Preset</string>
+  <string name="colors">Colors</string>
+  <string name="custom">Custom</string>
 </resources>

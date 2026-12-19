@@ -2,8 +2,6 @@
 <resources>
   <string name="background">Arrière-plan</string>
   <string name="foreground">Premier plan</string>
-  <string name="style">Style</string>
-  <string name="style_preset">Préréglage</string>
-  <string name="style_custom">Personnalisé</string>
-  <string name="preset">Préréglage</string>
+  <string name="colors">Couleurs</string>
+  <string name="custom">Personnalisé</string>
 </resources>

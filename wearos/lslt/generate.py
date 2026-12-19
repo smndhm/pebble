@@ -93,9 +93,9 @@ PEBBLE_COLORS = [
 DEFAULT_BACKGROUND = 'Black'
 DEFAULT_FOREGROUND = 'White'
 
-# Presets: background, foreground and names in English and French. The
-# style setting picks either a preset or the background and foreground
-# settings, for any other pair.
+# Presets: background, foreground and names in English and French. The colors
+# setting picks one of them, or custom: the background and foreground settings,
+# for any other pair.
 PRESETS = [
     ('Black', 'White', 'White on black', 'Blanc sur noir'),
     ('Duke blue', 'Shocking pink', 'Pink on blue', 'Rose sur bleu'),
@@ -292,16 +292,16 @@ def watchface_xml(glyphs):
         '  <Metadata key="CLOCK_TYPE" value="DIGITAL" />',
         '  <Metadata key="PREVIEW_TIME" value="12:34:56" />',
         '  <UserConfigurations>',
-        '    <ListConfiguration id="style" displayName="@string/style" defaultValue="preset">',
-        '      <ListOption id="preset" displayName="@string/style_preset" />',
-        '      <ListOption id="custom" displayName="@string/style_custom" />',
-        '    </ListConfiguration>',
-        '    <ColorConfiguration id="preset" displayName="@string/preset" defaultValue="0">',
+        # One setting picks the colors: a preset, or custom, which takes the
+        # background and foreground settings.
+        '    <ListConfiguration id="colors" displayName="@string/colors" defaultValue="preset0">',
     ]
-    out += color_options(
-        (str(index), f'preset{index}', (hex_of(background), hex_of(foreground)))
-        for index, (background, foreground, _, _) in enumerate(PRESETS))
-    out.append('    </ColorConfiguration>')
+    out += [f'      <ListOption id="preset{index}" displayName="@string/preset{index}" />'
+            for index in range(len(PRESETS))]
+    out += [
+        '      <ListOption id="custom" displayName="@string/custom" />',
+        '    </ListConfiguration>',
+    ]
     for config, default in (('background', DEFAULT_BACKGROUND),
                             ('foreground', DEFAULT_FOREGROUND)):
         out.append(f'    <ColorConfiguration id="{config}" displayName="@string/{config}" '
@@ -315,13 +315,13 @@ def watchface_xml(glyphs):
     out += [
         '  </UserConfigurations>',
         '  <Scene backgroundColor="#FF000000">',
-        # One drawing per style: a preset gives both colors, or the background
-        # and foreground settings do.
-        '    <ListConfiguration id="style">',
+        # One drawing per choice of colors.
+        '    <ListConfiguration id="colors">',
     ]
-    for option, background, foreground in (
-            ('preset', '[CONFIGURATION.preset.0]', '[CONFIGURATION.preset.1]'),
-            ('custom', '[CONFIGURATION.background.0]', '[CONFIGURATION.foreground.0]')):
+    choices = [(f'preset{index}', f'#FF{hex_of(background)}', f'#FF{hex_of(foreground)}')
+               for index, (background, foreground, _, _) in enumerate(PRESETS)]
+    choices.append(('custom', '[CONFIGURATION.background.0]', '[CONFIGURATION.foreground.0]'))
+    for option, background, foreground in choices:
         out += [
             f'      <ListOption id="{option}">',
             f'        <Group name="{option}" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
