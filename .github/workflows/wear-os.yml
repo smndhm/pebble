@@ -67,6 +67,20 @@ jobs:
           working-directory: wearos/lslt
           script: ./emulator-screenshots.sh build/outputs/apk/debug/lslt-debug.apk build/screenshots
 
+      # Also in the log, for whoever can read logs but not download artifacts.
+      - name: Print the screenshots as base64
+        if: always()
+        run: |
+          for file in build/screenshots/*; do
+            [ -f "$file" ] || continue
+            echo "::group::$(basename "$file")"
+            echo "BEGIN $(basename "$file")"
+            base64 -w 0 "$file"
+            echo
+            echo "END $(basename "$file")"
+            echo "::endgroup::"
+          done
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
