@@ -72,6 +72,9 @@ sleep 5
 shot awake
 
 if [ -n "$colors_apk" ]; then
+  # Uninstall first: a reinstall keeps the colors saved for the watch face.
+  adb uninstall "$package"
+  sleep 10
   set_watch_face "$colors_apk"
   shot colors-1
   sleep 20
