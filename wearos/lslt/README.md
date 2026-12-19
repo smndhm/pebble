@@ -6,7 +6,9 @@ An experiment: the [LSLT](../../watchfaces/lslt/) Pebble watchface as a Wear OS 
 |---|---|---|---|
 | ![](previews/thin.png) | ![](previews/mid.png) | ![](previews/bold.png) | ![](previews/ambient.png) |
 
-These previews are drawn by `generate.py`, not taken on a watch.
+These previews are drawn by `generate.py`. On a Wear OS emulator, at 12:47:48 in white on black:
+
+![](previews/emulator.png)
 
 ## How it works
 
@@ -46,4 +48,4 @@ adb install build/outputs/apk/debug/lslt-debug.apk
 adb shell am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE --es operation set-watchface --es watchFaceId io.github.smndhm.lslt
 ```
 
-On a watch, turn on wireless debugging in its developer options and `adb connect` to it first.
+Touch the screen if it still shows the previous watch face. On a watch, turn on wireless debugging in its developer options and `adb connect` to it first.
