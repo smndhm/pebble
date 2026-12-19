@@ -1,6 +1,6 @@
 # LSLT for Wear OS
 
-An experiment: the [LSLT](../../watchfaces/lslt/) Pebble watchface as a Wear OS watch face, in the [Watch Face Format](https://developer.android.com/training/wearables/wff) (WFF): version 1 for Wear OS 4, version 2 with presets for Wear OS 5 and later.
+An experiment: the [LSLT](../../watchfaces/lslt/) Pebble watchface as a Wear OS watch face, in the [Watch Face Format](https://developer.android.com/training/wearables/wff) (WFF), version 1 (Wear OS 4 and later).
 
 | Thin | Mid | Bold | Ambient |
 |---|---|---|---|
@@ -20,8 +20,7 @@ A WFF watch face is XML that the watch draws itself: there is no code. `generate
 - The weight is the same as on Pebble: the minutes over the hour for the hour digits, the seconds over the minute for the minute digits.
 - A `Condition` per position picks the glyph of the current digit. Hours follow the watch's 12/24-hour setting.
 - The layout is the one of `lslt.c` for a round screen, on the 450 × 450 canvas of WFF.
-- Background and foreground are chosen in the watch face editor among the 64 Pebble colors, black and white by default.
-- From Wear OS 5, four presets (Flavors, Watch Face Format 2) offer ready-made pairs: white on black, pink on blue, yellow on black, black on yellow. Android picks `res/raw-v34/watchface.xml`, in format 2, on Wear OS 5 and `res/raw/watchface.xml`, in format 1 without presets, on Wear OS 4: the format version in the manifest follows, from `values-v34/integers.xml`.
+- Colors are chosen in the watch face editor. The style setting picks a preset (white on black, pink on blue, yellow on black, black on yellow) or custom colors, the background and foreground settings, among the 64 Pebble colors. The watch face holds one drawing per style. Each color option holds its color twice: with a single color, the watch face does not follow the editor.
 - In ambient mode, when the watch is not looked at, it only redraws once a minute and should keep most of the screen off: the background goes black and the four digits stay thin, in the foreground color.
 
 ## Develop

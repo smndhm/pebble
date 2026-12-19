@@ -7,9 +7,8 @@ Usage: wearos/lslt/generate.py [--check]
 Reads the regular and bold rectangles of each digit from
 watchfaces/lslt/src/c/digits.c, so both watch faces share one drawing, and writes:
 
-  src/main/res/raw/watchface.xml             the watch face, Watch Face Format 1 (Wear OS 4)
-  src/main/res/raw-v34/watchface.xml         the same with presets, format 2 (Wear OS 5 and later)
-  src/main/res/values/colors_strings.xml     the names of the color options and presets
+  src/main/res/raw/watchface.xml             the watch face
+  src/main/res/values/colors_strings.xml     the names of the colors and presets
   src/main/res/values-fr/presets_strings.xml the names of the presets in French
   src/main/res/drawable-nodpi/preview.png the picture shown in the watch face picker
   previews/*.png                         thin, mid and bold, as in the Pebble screenshots
@@ -32,8 +31,6 @@ ROOT = Path(__file__).resolve().parent
 DIGITS_C = ROOT.parent.parent / 'watchfaces' / 'lslt' / 'src' / 'c' / 'digits.c'
 RES = ROOT / 'src' / 'main' / 'res'
 WATCHFACE_XML = RES / 'raw' / 'watchface.xml'
-# Android picks raw-v34 from API 34, Wear OS 5, which reads format 2.
-WATCHFACE_V2_XML = RES / 'raw-v34' / 'watchface.xml'
 STRINGS_XML = RES / 'values' / 'colors_strings.xml'
 STRINGS_FR_XML = RES / 'values-fr' / 'presets_strings.xml'
 PREVIEW_PNG = RES / 'drawable-nodpi' / 'preview.png'
@@ -96,8 +93,9 @@ PEBBLE_COLORS = [
 DEFAULT_BACKGROUND = 'Black'
 DEFAULT_FOREGROUND = 'White'
 
-# Presets (Flavors, format 2): background, foreground and names in English and
-# French. The background and foreground settings stay for any other pair.
+# Presets: background, foreground and names in English and French. The
+# style setting picks either a preset or the background and foreground
+# settings, for any other pair.
 PRESETS = [
     ('Black', 'White', 'White on black', 'Blanc sur noir'),
     ('Duke blue', 'Shocking pink', 'Pink on blue', 'Rose sur bleu'),
@@ -117,6 +115,10 @@ PREVIEW_COLORS = ('0000AA', 'FF55FF')
 def option_id(name):
     """Options are numbered, as in Google's samples: the index of the Pebble color."""
     return str([n for n, _ in PEBBLE_COLORS].index(name))
+
+
+def hex_of(name):
+    return dict(PEBBLE_COLORS)[name]
 
 
 def color_id(name):
@@ -213,13 +215,13 @@ def number(value):
     return '0' if text == '-0' else text
 
 
-def rectangle_xml(rectangle, weight, indent):
+def rectangle_xml(rectangle, weight, color, indent):
     x, y, width, height = rectangle
     attributes = ' '.join(
         f'{name}="{number(line.a)}"'
         for name, line in zip(('x', 'y', 'width', 'height'), rectangle))
     lines = [f'{indent}<Rectangle {attributes}>',
-             f'{indent}  <Fill color="[CONFIGURATION.foreground.0]" />']
+             f'{indent}  <Fill color="{color}" />']
     for name, line in zip(('x', 'y', 'width', 'height'), rectangle):
         if weight is not None and abs(line.b) > 1e-9:
             sign = '-' if line.b < 0 else '+'
@@ -229,15 +231,15 @@ def rectangle_xml(rectangle, weight, indent):
     return lines
 
 
-def time_xml(glyphs, size, corners, ambient):
+def time_xml(glyphs, size, corners, ambient, color, name):
     """The four digits: growing bolder, or thin for ambient mode only."""
     if ambient:
-        out = [f'    <Group name="time_ambient" x="0" y="0" width="{CANVAS}" height="{CANVAS}" alpha="0">',
+        out = [f'    <Group name="{name}_time_ambient" x="0" y="0" width="{CANVAS}" height="{CANVAS}" alpha="0">',
                '      <Variant mode="AMBIENT" target="alpha" value="255" />']
     else:
-        out = [f'    <Group name="time" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
+        out = [f'    <Group name="{name}_time" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
                '      <Variant mode="AMBIENT" target="alpha" value="0" />']
-    prefix = 'ambient_digit' if ambient else 'digit'
+    prefix = f'{name}_ambient_digit' if ambient else f'{name}_digit'
     for index, ((value, weight, align_right), (left, top)) in enumerate(zip(POSITIONS, corners)):
         out += [
             f'      <Group name="{prefix}{index}" x="{left}" y="{top}" width="{size}" height="{size}">',
@@ -252,14 +254,36 @@ def time_xml(glyphs, size, corners, ambient):
                 f'            <PartDraw name="{prefix}{index}_{digit}" x="0" y="0" width="{size}" height="{size}">',
             ]
             for rectangle in glyph_rectangles(regular, bold, size, align_right):
-                out += rectangle_xml(rectangle, None if ambient else weight, '              ')
+                out += rectangle_xml(rectangle, None if ambient else weight, color, '              ')
             out += ['            </PartDraw>', '          </Compare>']
         out += ['        </Condition>', '      </Group>']
     out.append('    </Group>')
     return out
 
 
-def watchface_xml(glyphs, version):
+def color_options(colors):
+    """ColorOption lines, each with its colors as #AARRGGBB."""
+    return [f'      <ColorOption id="{option_id}" displayName="@string/{label}" '
+            f'colors="{" ".join(f"#FF{c}" for c in hex_values)}" />'
+            for option_id, label, hex_values in colors]
+
+
+def drawing_xml(glyphs, size, corners, background, foreground, name):
+    """Background and digits, in the colors these configuration values give."""
+    out = [
+        f'    <PartDraw name="{name}_background" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
+        '      <Variant mode="AMBIENT" target="alpha" value="0" />',
+        f'      <Rectangle x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
+        f'        <Fill color="{background}" />',
+        '      </Rectangle>',
+        '    </PartDraw>',
+    ]
+    out += time_xml(glyphs, size, corners, False, foreground, name)
+    out += time_xml(glyphs, size, corners, True, foreground, name)
+    return out
+
+
+def watchface_xml(glyphs):
     size, corners = layout()
     out = [
         '<?xml version="1.0" encoding="utf-8"?>',
@@ -268,41 +292,44 @@ def watchface_xml(glyphs, version):
         '  <Metadata key="CLOCK_TYPE" value="DIGITAL" />',
         '  <Metadata key="PREVIEW_TIME" value="12:34:56" />',
         '  <UserConfigurations>',
+        '    <ListConfiguration id="style" displayName="@string/style" defaultValue="preset">',
+        '      <ListOption id="preset" displayName="@string/style_preset" />',
+        '      <ListOption id="custom" displayName="@string/style_custom" />',
+        '    </ListConfiguration>',
+        '    <ColorConfiguration id="preset" displayName="@string/preset" defaultValue="0">',
     ]
+    out += color_options(
+        (str(index), f'preset{index}', (hex_of(background), hex_of(foreground)))
+        for index, (background, foreground, _, _) in enumerate(PRESETS))
+    out.append('    </ColorConfiguration>')
     for config, default in (('background', DEFAULT_BACKGROUND),
                             ('foreground', DEFAULT_FOREGROUND)):
         out.append(f'    <ColorConfiguration id="{config}" displayName="@string/{config}" '
                    f'defaultValue="{option_id(default)}">')
-        for name, hex_value in PEBBLE_COLORS:
-            out.append(f'      <ColorOption id="{option_id(name)}" '
-                       f'displayName="@string/color_{color_id(name)}" '
-                       # The color twice: the watch face does not follow the
-                       # editor when an option holds a single color.
-                       f'colors="#FF{hex_value} #FF{hex_value}" />')
+        # The color twice: the watch face does not follow the editor when an
+        # option holds a single color.
+        out += color_options(
+            (option_id(name), f'color_{color_id(name)}', (hex_value, hex_value))
+            for name, hex_value in PEBBLE_COLORS)
         out.append('    </ColorConfiguration>')
-    if version >= 2:
-        out.append('    <Flavors defaultValue="preset0">')
-        for index, (background, foreground, _, _) in enumerate(PRESETS):
-            out += [
-                f'      <Flavor id="preset{index}" displayName="@string/preset{index}">',
-                f'        <Configuration id="background" optionId="{option_id(background)}" />',
-                f'        <Configuration id="foreground" optionId="{option_id(foreground)}" />',
-                '      </Flavor>',
-            ]
-        out.append('    </Flavors>')
     out += [
         '  </UserConfigurations>',
         '  <Scene backgroundColor="#FF000000">',
-        f'    <PartDraw name="background" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
-        '      <Variant mode="AMBIENT" target="alpha" value="0" />',
-        f'      <Rectangle x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
-        '        <Fill color="[CONFIGURATION.background.0]" />',
-        '      </Rectangle>',
-        '    </PartDraw>',
+        # One drawing per style: a preset gives both colors, or the background
+        # and foreground settings do.
+        '    <ListConfiguration id="style">',
     ]
-    out += time_xml(glyphs, size, corners, ambient=False)
-    out += time_xml(glyphs, size, corners, ambient=True)
-    out += ['  </Scene>', '</WatchFace>', '']
+    for option, background, foreground in (
+            ('preset', '[CONFIGURATION.preset.0]', '[CONFIGURATION.preset.1]'),
+            ('custom', '[CONFIGURATION.background.0]', '[CONFIGURATION.foreground.0]')):
+        out += [
+            f'      <ListOption id="{option}">',
+            f'        <Group name="{option}" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
+        ]
+        out += ['      ' + line for line in
+                drawing_xml(glyphs, size, corners, background, foreground, option)]
+        out += ['        </Group>', '      </ListOption>']
+    out += ['    </ListConfiguration>', '  </Scene>', '</WatchFace>', '']
     return '\n'.join(out)
 
 
@@ -365,8 +392,7 @@ def main():
 
     glyphs = read_glyphs(DIGITS_C)
     files = {
-        WATCHFACE_XML: watchface_xml(glyphs, version=1),
-        WATCHFACE_V2_XML: watchface_xml(glyphs, version=2),
+        WATCHFACE_XML: watchface_xml(glyphs),
         STRINGS_XML: strings_xml(),
         STRINGS_FR_XML: strings_fr_xml(),
     }
