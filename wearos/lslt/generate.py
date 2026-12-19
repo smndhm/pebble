@@ -65,28 +65,48 @@ POSITIONS = [
 PALETTES = [
     ('Black and white', 'Noir et blanc', '000000', 'FFFFFF'),
     ('Fir and lime', 'Vert sapin et citron', '0B3D2E', 'E4F04E'),
-    ('Violet and yellow', 'Violet et jaune', '3D1A78', 'FFD23F'),
+    ('Violet and yellow', 'Violet et jaune', '3D1A78', 'FFD500'),
     ('Plum and peach', 'Prune et pêche', '4A1942', 'FFC09F'),
     ('Burgundy and pink', 'Bordeaux et rose', '6D071A', 'F8C8DC'),
     ('Navy and sky blue', 'Marine et bleu ciel', '1D3557', 'A8DADC'),
     ('Navy and orange', 'Marine et orange', '023047', 'FFB703'),
-    ('Forest and mint', 'Forêt et menthe', '1B4332', 'B7E4C7'),
+    ('Forest and mint', 'Forêt et menthe', '0B3D2E', 'B7E4C7'),
     ('Klein and yellow', 'Klein et jaune', '002FA7', 'FFD500'),
     ('Brick and cream', 'Brique et crème', '9B2226', 'FAF3DD'),
     ('Indigo and lavender', 'Indigo et lavande', '2B2D6E', 'C8B6FF'),
-    ('Blue and yellow', 'Bleu et jaune', '0F4C81', 'F5DF4D'),
-    ('Violet and orange', 'Violet et orange', '2E1760', 'FF8C42'),
-    ('Klein and pink', 'Klein et rose', '002FA7', 'FFB3C7'),
-    ('Emerald and cream', 'Émeraude et crème', '00674F', 'F7F1E3'),
+    ('Blue and yellow', 'Bleu et jaune', '0F4C81', 'FFD500'),
+    ('Violet and orange', 'Violet et orange', '3D1A78', 'FF8C42'),
+    ('Klein and pink', 'Klein et rose', '002FA7', 'F8C8DC'),
+    ('Emerald and cream', 'Émeraude et crème', '00674F', 'FAF3DD'),
     ('Magenta and pink', 'Magenta et rose', 'BB2649', 'FFE4E8'),
     ('Pebble', 'Pebble', '0000AA', 'FF55FF'),
 ]
 DEFAULT_PALETTE = 'Black and white'
 MIN_CONTRAST = 4.5
 
+# Custom colors, for any other pair: 10 families of 10 colors, light to dark,
+# named after their family and rank ("Blue 6"). They hold the colors of the
+# palettes, colors too close to tell apart on a watch merged, and are
+# completed with the colors farthest from all others (CIEDE2000).
+CUSTOM_COLORS = [
+    ('Gray', 'Gris', ['FFFFFF', 'DFDFDF', 'C0C0C0', 'A2A2A2', '858585', '696969', '4E4E4E', '353535', '1E1E1E', '000000']),
+    ('Red', 'Rouge', ['FF8877', 'FF6688', 'BB7766', 'FF1111', 'BB6677', 'BB4422', 'BB2649', '9B2226', '6D071A', '442222']),
+    ('Pink', 'Rose', ['FFE4E8', 'F8C8DC', 'FF88CC', 'FF55FF', 'BB66AA', 'EE0088', 'BB00AA', '884466', '771177', '4A1942']),
+    ('Orange', 'Orange', ['FFCC88', 'FFC09F', 'FFB703', 'FF9900', 'FF8C42', 'CC9955', 'FF6633', 'CC6611', '997722', '995500']),
+    ('Brown', 'Brun', ['888855', '666633', '775544', '775500', '883300', '554433', '444422', '663322', '553300', '332211']),
+    ('Yellow', 'Jaune', ['FAF3DD', 'E4F04E', 'FFD500', 'DDCC77', 'BBCC55', 'BBAA66', 'AAAA00', 'BB9922', '778800', '554400']),
+    ('Green', 'Vert', ['33FFCC', '00FF66', 'B7E4C7', '33BB00', '00AA77', '559944', '448877', '007700', '004400', '0B3D2E']),
+    ('Teal', 'Turquoise', ['00FFFF', 'A8DADC', '55DDEE', '22CCFF', '33CCAA', '00BBBB', '2299BB', '009999', '006677', '00674F']),
+    ('Blue', 'Bleu', ['66AAFF', '6677FF', '0077BB', '5544FF', '0F4C81', '002FA7', '2B2D6E', '1D3557', '0000AA', '023047']),
+    ('Purple', 'Violet', ['C8B6FF', 'BB88FF', 'AA55EE', '7755AA', '8800CC', '663399', '3300EE', '553366', '3D1A78', '110044']),
+]
+DEFAULT_CUSTOM_BACKGROUND = '000000'
+DEFAULT_CUSTOM_FOREGROUND = 'FFFFFF'
+
 # In ambient mode, when the watch is not looked at, it only redraws once a
 # minute and should keep most of the screen off: the background goes black and
-# the four digits stay thin, in the light color of the palette.
+# the four digits stay thin, in the light color of the palette, or in the
+# custom foreground color.
 
 # Previews: the times and colors of watchfaces/lslt/screenshots/config.json.
 PREVIEW_SHOTS = [('thin', (0, 0, 0)), ('mid', (12, 34, 56)), ('bold', (23, 58, 56))]
@@ -255,9 +275,40 @@ def drawing_xml(glyphs, size, corners, background, foreground, ambient, name):
     return out
 
 
+def custom_colors():
+    """(english name, french name, RRGGBB) of the 100 custom colors, in order."""
+    return [(f'{english} {rank}', f'{french} {rank}', color)
+            for english, french, colors in CUSTOM_COLORS
+            for rank, color in enumerate(colors, start=1)]
+
+
+def indent(lines, spaces):
+    return [' ' * spaces + line for line in lines]
+
+
+def sides_xml(glyphs, size, corners, dark, light, name):
+    """The drawing, or inverted, after the invert switch. In ambient mode both
+    keep the light color, on black."""
+    out = ['<BooleanConfiguration id="invert">']
+    for option, background, foreground in (('FALSE', dark, light), ('TRUE', light, dark)):
+        side = f'{name}_inverted' if option == 'TRUE' else f'{name}_normal'
+        out += [
+            f'  <BooleanOption id="{option}">',
+            f'    <Group name="{side}" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
+        ]
+        out += indent(drawing_xml(glyphs, size, corners, background, foreground, light, side), 2)
+        out += ['    </Group>', '  </BooleanOption>']
+    out.append('</BooleanConfiguration>')
+    return out
+
+
 def watchface_xml(glyphs):
     for english, _, dark, light in PALETTES:
         assert contrast(dark, light) >= MIN_CONTRAST, f'{english}: contrast too low'
+    customs = custom_colors()
+    colors = [color for _, _, color in customs]
+    assert len(colors) == len(set(colors)) <= 100, 'custom colors: 100 at most, all different'
+    assert all(color in colors for _, _, dark, light in PALETTES for color in (dark, light))
     default = [english for english, _, _, _ in PALETTES].index(DEFAULT_PALETTE)
     size, corners = layout()
     out = [
@@ -277,21 +328,32 @@ def watchface_xml(glyphs):
     out += [
         '    </ColorConfiguration>',
         '    <BooleanConfiguration id="invert" displayName="@string/invert" defaultValue="FALSE" />',
+        '    <BooleanConfiguration id="custom" displayName="@string/custom" defaultValue="FALSE" />',
+    ]
+    for config, default_color in (('background', DEFAULT_CUSTOM_BACKGROUND),
+                                  ('foreground', DEFAULT_CUSTOM_FOREGROUND)):
+        out.append(f'    <ColorConfiguration id="{config}" displayName="@string/{config}" '
+                   f'defaultValue="{colors.index(default_color)}">')
+        # The color twice, as above.
+        out += [f'      <ColorOption id="{index}" displayName="@string/custom{index}" '
+                f'colors="#FF{color} #FF{color}" />'
+                for index, color in enumerate(colors)]
+        out.append('    </ColorConfiguration>')
+    out += [
         '  </UserConfigurations>',
         '  <Scene backgroundColor="#FF000000">',
-        # One drawing per side: the light color on the dark one, or inverted.
-        # In ambient mode both keep the light color, on black.
-        '    <BooleanConfiguration id="invert">',
+        # A palette, or the custom background and foreground: four drawings
+        # with the invert switch.
+        '    <BooleanConfiguration id="custom">',
     ]
-    dark, light = '[CONFIGURATION.palette.0]', '[CONFIGURATION.palette.1]'
-    for option, background, foreground in (('FALSE', dark, light), ('TRUE', light, dark)):
-        name = 'inverted' if option == 'TRUE' else 'normal'
+    for option, dark, light, name in (
+            ('FALSE', '[CONFIGURATION.palette.0]', '[CONFIGURATION.palette.1]', 'palette'),
+            ('TRUE', '[CONFIGURATION.background.0]', '[CONFIGURATION.foreground.0]', 'custom')):
         out += [
             f'      <BooleanOption id="{option}">',
             f'        <Group name="{name}" x="0" y="0" width="{CANVAS}" height="{CANVAS}">',
         ]
-        out += ['      ' + line for line in
-                drawing_xml(glyphs, size, corners, background, foreground, light, name)]
+        out += indent(sides_xml(glyphs, size, corners, dark, light, name), 10)
         out += ['        </Group>', '      </BooleanOption>']
     out += ['    </BooleanConfiguration>', '  </Scene>', '</WatchFace>', '']
     return '\n'.join(out)
@@ -303,6 +365,8 @@ def strings_xml(french=False):
            '<resources>']
     out += [f'  <string name="palette{index}">{french_name if french else english}</string>'
             for index, (english, french_name, _, _) in enumerate(PALETTES)]
+    out += [f'  <string name="custom{index}">{french_name if french else english}</string>'
+            for index, (english, french_name, _) in enumerate(custom_colors())]
     out += ['</resources>', '']
     return '\n'.join(out)
 

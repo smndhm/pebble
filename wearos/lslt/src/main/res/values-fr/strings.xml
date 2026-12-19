@@ -2,4 +2,7 @@
 <resources>
   <string name="palette">Couleurs</string>
   <string name="invert">Inverser</string>
+  <string name="custom">Couleurs personnalisées</string>
+  <string name="background">Fond</string>
+  <string name="foreground">Chiffres</string>
 </resources>
