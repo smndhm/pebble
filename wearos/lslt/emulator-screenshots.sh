@@ -9,23 +9,33 @@ apk=$1
 out=$2
 package=io.github.smndhm.lslt
 
+watch_face_services() {
+  adb shell dumpsys activity services | grep -iE 'ServiceRecord\{.*(watchface|wff)' || true
+}
+
 mkdir -p "$out"
 adb wait-for-device
 until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 2; done
-
-adb install -r "$apk"
-adb shell am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE \
-  --es operation set-watchface --es watchFaceId "$package"
-# Keep the screen on, out of ambient mode, while plugged in.
+# The watch shows "Starting…" for a while after boot: a watch face set then is lost.
+sleep 60
 adb shell svc power stayon true
 adb shell input keyevent KEYCODE_WAKEUP
-sleep 10
+
+echo "Watch face services before:"
+watch_face_services
+
+adb install -r "$apk"
+for attempt in 1 2 3; do
+  adb shell am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE \
+    --es operation set-watchface --es watchFaceId "$package"
+  sleep 15
+  adb exec-out screencap -p > "$out/attempt-$attempt.png"
+  echo "Watch face services after attempt $attempt:"
+  watch_face_services
+done
 
 for shot in 1 2 3 4; do
   time=$(adb shell date +%H-%M-%S | tr -d '\r')
   adb exec-out screencap -p > "$out/$shot-$time.png"
   sleep 15
 done
-
-# The watch face list, to check it was installed if the screenshots show another one.
-adb shell dumpsys activity service WatchFaceService > "$out/watchface-service.txt" 2>&1 || true
