@@ -100,6 +100,11 @@ PREVIEW_SHOTS = [('thin', (0, 0, 0)), ('mid', (12, 34, 56)), ('bold', (23, 58, 5
 PREVIEW_COLORS = ('0000AA', 'FF55FF')
 
 
+def option_id(name):
+    """Options are numbered, as in Google's samples: the index of the Pebble color."""
+    return str([n for n, _ in PEBBLE_COLORS].index(name))
+
+
 def color_id(name):
     return re.sub(r'[^a-z]+', '_', name.lower()).strip('_')
 
@@ -253,9 +258,9 @@ def watchface_xml(glyphs):
     for config, default in (('background', DEFAULT_BACKGROUND),
                             ('foreground', DEFAULT_FOREGROUND)):
         out.append(f'    <ColorConfiguration id="{config}" displayName="@string/{config}" '
-                   f'defaultValue="{color_id(default)}">')
+                   f'defaultValue="{option_id(default)}">')
         for name, hex_value in PEBBLE_COLORS:
-            out.append(f'      <ColorOption id="{color_id(name)}" '
+            out.append(f'      <ColorOption id="{option_id(name)}" '
                        f'displayName="@string/color_{color_id(name)}" colors="#FF{hex_value}" />')
         out.append('    </ColorConfiguration>')
     out += [

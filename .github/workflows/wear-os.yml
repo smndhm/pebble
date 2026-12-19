@@ -54,10 +54,10 @@ jobs:
         run: |
           cp build/outputs/apk/debug/lslt-debug.apk build/lslt-default.apk
           sed -i \
-            -e '/ColorConfiguration id="background"/s/defaultValue="black"/defaultValue="duke_blue"/' \
-            -e '/ColorConfiguration id="foreground"/s/defaultValue="white"/defaultValue="shocking_pink"/' \
+            -e '/ColorConfiguration id="background"/s/defaultValue="0"/defaultValue="2"/' \
+            -e '/ColorConfiguration id="foreground"/s/defaultValue="63"/defaultValue="55"/' \
             src/main/res/raw/watchface.xml
-          grep -c 'defaultValue="\(duke_blue\|shocking_pink\)"' src/main/res/raw/watchface.xml | grep -qx 2
+          grep -c 'defaultValue="\(2\|55\)"' src/main/res/raw/watchface.xml | grep -qx 2
           ./gradlew assembleDebug
           cp build/outputs/apk/debug/lslt-debug.apk build/lslt-colors.apk
           git checkout -- src/main/res/raw/watchface.xml
