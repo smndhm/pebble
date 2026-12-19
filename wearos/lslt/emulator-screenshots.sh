@@ -124,18 +124,35 @@ for node in re.findall(r"<node [^>]*>", sys.stdin.read()):
   fi
 }
 
+# The crown turns the list of colors: how to simulate it on this emulator.
+echo "Input commands:"
+adb shell input 2>&1 | grep -iE 'rotary|scroll' || true
+
 adb shell input swipe 227 227 227 227 1500
 editor_step 1-long-press
-tap_text 'customi[sz]e|edit|personnali'
-editor_step 2-customize
-tap_text 'background|arri'
-editor_step 3-background
-adb shell input swipe 227 350 227 150 300
-editor_step 4-scrolled
+tap_text '^edit watch face'
+editor_step 2-background
+# The chip under the watch face names the current color: try tapping it.
+tap_text 'duke blue|black'
+editor_step 3-chip
+tap_text 'malachite'
+editor_step 4-malachite
 adb shell input keyevent KEYCODE_BACK
-editor_step 5-back
+editor_step 5-after-back
+# Turn the crown, in case the chip has no list.
+adb shell input rotaryencoder scroll --axis SCROLL,-2 || adb shell input rotaryencoder scroll 0 0 -2 || true
+editor_step 6-crown
+# The next setting, foreground, is a swipe away.
+adb shell input swipe 400 227 54 227 300
+editor_step 7-foreground
+tap_text 'shocking pink|white'
+editor_step 8-chip
+tap_text 'pastel yellow'
+editor_step 9-pastel-yellow
 adb shell input keyevent KEYCODE_BACK
-editor_step 6-back
+editor_step 10-back
+adb shell input keyevent KEYCODE_BACK
+editor_step 11-back
 
 # What the watch face runtime said, to see why if the watch face is not shown.
 echo "Watch face log:"
